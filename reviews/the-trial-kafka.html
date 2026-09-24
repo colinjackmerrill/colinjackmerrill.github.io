@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="The Trial is one of those books where the premise is simple but the implications are enormous.         Josef K. wakes up on his thirtieth birthday to find ">
+  <title>The Trial by Franz Kafka - Colin Merrill</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+  <a href="/" class="site-title">
+    Colin Merrill
+    <svg width="20" height="18" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4 C20 4 12 2 4 4 L4 32 C12 30 20 32 20 32"/>
+      <path d="M20 4 C20 4 28 2 36 4 L36 32 C28 30 20 32 20 32"/>
+      <line x1="20" y1="4" x2="20" y2="32"/>
+    </svg>
+  </a>
+</header>
+
+  <main class="review-page">
+    <p class="review-back"><a href="/book-reviews.html">Book Reviews</a></p>
+    <article>
+      <h1>The Trial</h1>
+      <p class="review-author">Franz Kafka</p>
+      <p class="review-meta"><span class="review-rating">★★★★☆</span> <span class="review-date">Read September 22, 2026</span></p>
+      <div class="review-body">
+        <p>The Trial is one of those books where the premise is simple but the implications are enormous.</p>
+        <p>Josef K. wakes up on his thirtieth birthday to find himself under arrest, and nobody will tell him what for. He&#x27;s free to go to work and live his life, but he&#x27;s pulled deeper and deeper into a court system he can&#x27;t understand. Every attempt to figure it out leads to another room, another official, another contradictory explanation.</p>
+        <p>What makes it work is that Kafka never treats the absurdity as extraordinary. Everyone talks about the court as though its bizarre rules are perfectly normal, and K. slowly realizes that trying to understand it may be part of the trap. It&#x27;s claustrophobic and funny at the same time. Kafka reportedly laughed while reading it aloud to friends, and you can feel that comedy underneath the dread.</p>
+        <p>Kafka never says whether the trial is about the law, guilt, God or just being alive. Instead of explaining the nightmare, he makes you inhabit it. Some middle sections circle the same frustrations, and because Kafka never finished it, it&#x27;s rough around the edges. But it&#x27;s funny, unsettling and strangely familiar. 4/5</p>
+      </div>
+      <p class="review-source"><a href="https://www.goodreads.com/book/show/17690" rel="nofollow">This book on Goodreads</a></p>
+    </article>
+  </main>
+  <div id="footer-placeholder"></div>
+<script>
+  fetch('/footer.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('footer-placeholder').innerHTML = html;
+      const link = document.getElementById('footer-main-link');
+      if (window.location.pathname === '/about.html' || window.location.pathname === '/about') {
+        link.textContent = 'Home';
+        link.href = '/';
+      }
+    });
+</script>
+
+</body>
+</html>

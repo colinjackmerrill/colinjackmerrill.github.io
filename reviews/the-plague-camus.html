@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="I liked The Plague more than The Stranger, and I didn&amp;#x27;t expect that.         What surprised me was what I found myself highlighting. None of it was ab">
+  <title>The Plague by Albert Camus - Colin Merrill</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+  <a href="/" class="site-title">
+    Colin Merrill
+    <svg width="20" height="18" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4 C20 4 12 2 4 4 L4 32 C12 30 20 32 20 32"/>
+      <path d="M20 4 C20 4 28 2 36 4 L36 32 C28 30 20 32 20 32"/>
+      <line x1="20" y1="4" x2="20" y2="32"/>
+    </svg>
+  </a>
+</header>
+
+  <main class="review-page">
+    <p class="review-back"><a href="/book-reviews.html">Book Reviews</a></p>
+    <article>
+      <h1>The Plague</h1>
+      <p class="review-author">Albert Camus</p>
+      <p class="review-meta"><span class="review-rating">★★★★★</span> <span class="review-date">Read September 10, 2026</span></p>
+      <div class="review-body">
+        <p>I liked The Plague more than The Stranger, and I didn&#x27;t expect that.</p>
+        <p>What surprised me was what I found myself highlighting. None of it was about the actual disease itself. It was passages like this:</p>
+        <p>“...a loveless world is a dead world, and always there comes an hour when one is weary of prisons, of one&#x27;s work, and of devotion to duty, and all one craves for is a loved face, the warmth and wonder of a loving heart.”</p>
+        <p>Camus sets a novel inside an epidemic and then spends it on love, work, loneliness, and what people owe each other. I went in expecting bleak. What I got was a book full of warm, genuinely likable people, and a quiet argument for ordinary decency.</p>
+        <p>This just hit hard. When a plague doesn&#x27;t care who deserves it, and nobody gets a satisfying explanation of why, the answer is to help anyway.</p>
+        <p>For me, The Plague&#x27;s quotable lines don&#x27;t feel preachy because the story actually earns them first. By the time somebody says the wise thing, you&#x27;ve already watched it be true.</p>
+        <p>The ending is bittersweet in a way I won&#x27;t spoil, but there&#x27;s something darker underneath it: suffering recedes, it doesn&#x27;t disappear.</p>
+        <p>4.5/5 ⭐️ Somehow Camus made a novel about an epidemic feel like a novel about being a decent human being.</p>
+      </div>
+      <p class="review-source"><a href="https://www.goodreads.com/book/show/57088641" rel="nofollow">This book on Goodreads</a></p>
+    </article>
+  </main>
+  <div id="footer-placeholder"></div>
+<script>
+  fetch('/footer.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('footer-placeholder').innerHTML = html;
+      const link = document.getElementById('footer-main-link');
+      if (window.location.pathname === '/about.html' || window.location.pathname === '/about') {
+        link.textContent = 'Home';
+        link.href = '/';
+      }
+    });
+</script>
+
+</body>
+</html>

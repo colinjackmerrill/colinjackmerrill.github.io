@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="Nausea is basically Sartre taking the most unsettling question imaginable (why does anything exist at all?) and turning it into a prolonged nervous breakdo">
+  <title>Nausea by Jean-Paul Sartre - Colin Merrill</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+  <a href="/" class="site-title">
+    Colin Merrill
+    <svg width="20" height="18" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4 C20 4 12 2 4 4 L4 32 C12 30 20 32 20 32"/>
+      <path d="M20 4 C20 4 28 2 36 4 L36 32 C28 30 20 32 20 32"/>
+      <line x1="20" y1="4" x2="20" y2="32"/>
+    </svg>
+  </a>
+</header>
+
+  <main class="review-page">
+    <p class="review-back"><a href="/book-reviews.html">Book Reviews</a></p>
+    <article>
+      <h1>Nausea</h1>
+      <p class="review-author">Jean-Paul Sartre</p>
+      <p class="review-meta"><span class="review-rating">★★★★☆</span> <span class="review-date">Read September 22, 2026</span></p>
+      <div class="review-body">
+        <p>Nausea is basically Sartre taking the most unsettling question imaginable (why does anything exist at all?) and turning it into a prolonged nervous breakdown.</p>
+        <p>Antoine Roquentin is a historian living alone in a French town, working on a biography of an eighteenth-century aristocrat. Gradually, ordinary things start to feel wrong. A pebble, a tree root, his own hand stop seeming familiar and start seeming like things that simply exist, for no reason at all.</p>
+        <p>Roquentin starts to physically feel meaninglessness as nausea. Things aren&#x27;t necessary; they just are. As he puts it: &quot;Every existing thing is born without reason, prolongs itself out of weakness, and dies by chance.&quot;</p>
+        <p>Going beyond the explanations of existentialism, the book is best when it focuses on things like Roquentin&#x27;s contempt for everyone around him, his fixation on his former lover, his relationship with the Self-Taught Man, and his failing attempt to make history stable. But there are stretches where the philosophy gets repetitive.</p>
+        <p>Still, it&#x27;s bleak without being hopeless. The question isn&#x27;t &quot;What is the meaning of existence?&quot; but &quot;What do I do once I realize nobody is going to hand me one?&quot;</p>
+        <p>Nausea is a novel that makes philosophy something you feel. 4/5</p>
+      </div>
+      <p class="review-source"><a href="https://www.goodreads.com/book/show/298275" rel="nofollow">This book on Goodreads</a></p>
+    </article>
+  </main>
+  <div id="footer-placeholder"></div>
+<script>
+  fetch('/footer.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('footer-placeholder').innerHTML = html;
+      const link = document.getElementById('footer-main-link');
+      if (window.location.pathname === '/about.html' || window.location.pathname === '/about') {
+        link.textContent = 'Home';
+        link.href = '/';
+      }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="Thank you to New Directions and NetGalley for the ARC.         I expected Behind the Gate to be much creepier than it was. Dávila often gets filed under ho">
+  <title>Behind the Gate by Amparo Dávila - Colin Merrill</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+  <a href="/" class="site-title">
+    Colin Merrill
+    <svg width="20" height="18" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4 C20 4 12 2 4 4 L4 32 C12 30 20 32 20 32"/>
+      <path d="M20 4 C20 4 28 2 36 4 L36 32 C28 30 20 32 20 32"/>
+      <line x1="20" y1="4" x2="20" y2="32"/>
+    </svg>
+  </a>
+</header>
+
+  <main class="review-page">
+    <p class="review-back"><a href="/book-reviews.html">Book Reviews</a></p>
+    <article>
+      <h1>Behind the Gate</h1>
+      <p class="review-author">Amparo Dávila</p>
+      <p class="review-meta"><span class="review-rating">★★★★☆</span> <span class="review-date">Read September 23, 2026</span></p>
+      <div class="review-body">
+        <p>Thank you to New Directions and NetGalley for the ARC.</p>
+        <p>I expected Behind the Gate to be much creepier than it was. Dávila often gets filed under horror, but this collection fits more naturally into the gothic tradition because it is atmospheric, surreal, psychologically intense, and fixated on what happens when ordinary life starts to feel corrupted or unbearable.</p>
+        <p>Dávila is remarkable at capturing how completely people can be overtaken by a feeling, whether it&#x27;s anxiety, grief, loneliness, obsession or the plain monotony of daily life. Her characters drift toward some breaking point, and the immediate prose makes those inner states feel physical. I highlighted a lot.</p>
+        <p>She often takes something ideal (a relationship, a home, a person&#x27;s view of the world) and lets it warp. But it isn&#x27;t all misery. There are flashes of wonder too, such as a character seeing the beauty of the world as if for the first time, and another longing to reach up and grab the clouds.</p>
+        <p>One thing she excels at is playing with structure. In one story, she moves between the present and an old journal, and the two timelines start to answer, interrupt and bleed into each other. My favorite was the last story, &quot;Death in the Forest,&quot; where a man&#x27;s desire to escape into the woods builds into an overwhelming stream-of-consciousness passage. For me, it&#x27;s the most memorable writing in the book.</p>
+        <p>Now, a few endings here threw me off. Dávila loves an abrupt finish, and when it works, it lands like a final blow. Other times the story just stops before it has earned its conclusion. That inconsistency took away a little from the overall impact of the collection, but it&#x27;s still an enjoyable read.</p>
+        <p>If you want traditional horror, you will likely be disappointed by Behind the Gate. But if you like dark, surreal character studies where the dread comes from inside, it&#x27;s worth picking up. I&#x27;m looking forward to reading more Dávila soon. 3.75/5</p>
+      </div>
+      <p class="review-source"><a href="https://www.goodreads.com/book/show/242498916" rel="nofollow">This book on Goodreads</a></p>
+    </article>
+  </main>
+  <div id="footer-placeholder"></div>
+<script>
+  fetch('/footer.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('footer-placeholder').innerHTML = html;
+      const link = document.getElementById('footer-main-link');
+      if (window.location.pathname === '/about.html' || window.location.pathname === '/about') {
+        link.textContent = 'Home';
+        link.href = '/';
+      }
+    });
+</script>
+
+</body>
+</html>
