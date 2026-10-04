@@ -2,11 +2,21 @@
 """
 Generate the reading pages for colinmerrill.com from a Goodreads export.
 
-Reads  data/goodreads_library_export.csv
+Reads  data/goodreads_library_export.csv   (history; no need to re-export)
+       data/reviews/*.md                    (new reviews; these win over the CSV)
 Writes reading-log.html, book-reviews.html, reviews/<slug>.html, sitemap.xml
 
-Re-export from Goodreads (My Books > Import and Export > Export Library),
-drop the file into data/, and run this again. Everything regenerates.
+To publish a new review, add data/reviews/<slug>.md and run this again.
+Front matter (all plain "key: value" lines between --- markers):
+  book_id    Goodreads book id (used for the Goodreads link and to override a CSV row)
+  title, author
+  rating     whole number 0-5 as entered on Goodreads (put any finer score in the text)
+  date_read  YYYY/MM/DD, optional. If missing, "published" places the book in the
+             right year and the page does not claim a read date.
+  published  YYYY/MM/DD, optional fallback for date_read
+  pages      optional
+  spoiler    true/false, optional; true keeps it off the site
+Everything after the second --- is the review text, blank-line separated paragraphs.
 """
 import csv, html, os, re, sys
 from collections import defaultdict, Counter
@@ -14,6 +24,7 @@ from collections import defaultdict, Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV  = os.path.join(ROOT, "data", "goodreads_library_export.csv")
 REVIEW_DIR = os.path.join(ROOT, "reviews")
+LOCAL_REVIEWS = os.path.join(ROOT, "data", "reviews")
 
 # ---------------------------------------------------------------- helpers
 
@@ -134,6 +145,48 @@ def load():
         })
     return books
 
+def load_local_reviews():
+    """Site-owned reviews in data/reviews/*.md. They override any CSV row with the same book id."""
+    out = []
+    if not os.path.isdir(LOCAL_REVIEWS):
+        return out
+    for name in sorted(os.listdir(LOCAL_REVIEWS)):
+        if not name.endswith(".md"):
+            continue
+        raw = open(os.path.join(LOCAL_REVIEWS, name), encoding="utf-8").read()
+        m = re.match(r"---\n(.*?)\n---\n(.*)\Z", raw, re.S)
+        if not m:
+            sys.exit(f"{name}: missing --- front matter ---")
+        fm = {}
+        for line in m.group(1).splitlines():
+            if ":" in line and not line.lstrip().startswith("#"):
+                k, v = line.split(":", 1)
+                fm[k.strip()] = v.strip()
+        for need in ("book_id", "title", "author", "rating"):
+            if not fm.get(need):
+                sys.exit(f"{name}: front matter needs {need}")
+        title = clean_title(fm["title"])
+        read = fm.get("date_read", "")
+        date = read or fm.get("published", "")
+        out.append({
+            "id": fm["book_id"],
+            "title": title,
+            "author": fm["author"],
+            "rating": fm["rating"],
+            "date_read": date,
+            "date_inferred": not read,
+            "year": date[:4],
+            "review": m.group(2).strip(),
+            "spoiler": fm.get("spoiler", "").lower() == "true",
+            "pages": fm.get("pages", ""),
+            "slug": slugify(title, fm["author"].split()[-1]),
+        })
+    return out
+
+def merge(csv_books, local):
+    ids = {b["id"] for b in local}
+    return [b for b in csv_books if b["id"] not in ids] + local
+
 # ---------------------------------------------------------------- pages
 
 def build_reading_log(books):
@@ -201,7 +254,7 @@ def build_reviews(books):
         body = safe_review_html(b["review"])
         meta = []
         if stars(b["rating"]): meta.append(f'<span class="review-rating">{stars(b["rating"])}</span>')
-        if pretty_date(b["date_read"]): meta.append(f'<span class="review-date">Read {pretty_date(b["date_read"])}</span>')
+        if pretty_date(b["date_read"]) and not b.get("date_inferred"): meta.append(f'<span class="review-date">Read {pretty_date(b["date_read"])}</span>')
         main = f'''  <main class="review-page">
     <p class="review-back"><a href="/book-reviews.html">Book Reviews</a></p>
     <article>
@@ -294,7 +347,7 @@ Sitemap: {SITE}/sitemap.xml
 # ---------------------------------------------------------------- main
 
 def main():
-    books = load()
+    books = merge(load(), load_local_reviews())
     os.makedirs(REVIEW_DIR, exist_ok=True)
     for old in os.listdir(REVIEW_DIR):
         if old.endswith(".html"):

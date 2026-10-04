@@ -62,3 +62,11 @@ To refresh: export from Goodreads (My Books > Import and Export > Export Library
 
 Reviews flagged as spoilers on Goodreads are skipped. Review text is sanitized to a small
 tag allowlist (br, i, b, em, strong); everything else is escaped.
+
+## Book reviews (how new ones get published)
+- `data/goodreads_library_export.csv` is history only. Do not re-export from Goodreads to publish a new review.
+- A new review is a file: `data/reviews/<slug>.md` (front matter + text, format documented at the top of
+  `build/build_reading.py`). Run `python3 build/build_reading.py`, check the diff, commit, push.
+- A local review file overrides any CSV row with the same `book_id`.
+- `rating` is the whole number entered on Goodreads. A finer score (e.g. 3.75/5) goes at the end of the text.
+- If `date_read` is missing, `published` places the review in the right year and the page shows no read date.

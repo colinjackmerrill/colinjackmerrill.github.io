@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="The Devil Aspect has an absurdly good premise, and Craig Russell mostly delivers on it. In 1930s Czechoslovakia, a remote medieval castle has been converte">
+  <title>The Devil Aspect by Craig Russell - Colin Merrill</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+  <a href="/" class="site-title">
+    Colin Merrill
+    <svg width="20" height="18" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4 C20 4 12 2 4 4 L4 32 C12 30 20 32 20 32"/>
+      <path d="M20 4 C20 4 28 2 36 4 L36 32 C28 30 20 32 20 32"/>
+      <line x1="20" y1="4" x2="20" y2="32"/>
+    </svg>
+  </a>
+</header>
+
+  <main class="review-page">
+    <p class="review-back"><a href="/book-reviews.html">Book Reviews</a></p>
+    <article>
+      <h1>The Devil Aspect</h1>
+      <p class="review-author">Craig Russell</p>
+      <p class="review-meta"><span class="review-rating">★★★★☆</span></p>
+      <div class="review-body">
+        <p>The Devil Aspect has an absurdly good premise, and Craig Russell mostly delivers on it. In 1930s Czechoslovakia, a remote medieval castle has been converted into an asylum housing six of the country&#x27;s most notorious murderers. A young psychiatrist arrives, determined to dissect their minds and discover what makes them evil, while a Ripper-style killer works the streets of Prague.</p>
+        <p>The atmosphere is the book&#x27;s best feature. There&#x27;s the looming castle, the surrounding forest, the superstitious village nestled below, the damp streets of Prague, and a rich undercurrent of Slavic folklore. It feels as though evil has been accumulating in the landscape for centuries. Each member of the &quot;Devil&#x27;s Six&quot; carries his own dark history and his own self-justifying mythology, which makes the psychiatrist&#x27;s interviews with them the most compelling stretches of the book. Russell understands that the most disturbing thing about a killer isn&#x27;t only what he did, but the story he tells to explain why.</p>
+        <p>Yet, at times, the psychology feels more suggestive than deep. The Jungian archetypes and regional folklore give the story immense texture, but they ultimately serve a gothic thriller rather than a searching study of human nature. The book also juggles too many moving parts, leaving the middle section overextended, with horrifying backstory stacked on backstory, mythology on mythology, theory on theory. Certain scenes lean into pure pulp, where explicit gore occasionally gets in the way of the ambient dread. Readers sensitive to graphic violence should consider skipping this one.</p>
+        <p>The resolution is a mixed bag. I saw some of the core twists coming, and by the climax the book&#x27;s competing ambitions start bumping into each other. I finished it thinking &quot;that was a hell of a story&quot; rather than &quot;what a beautifully constructed novel.&quot;</p>
+        <p>Overall, I enjoyed The Devil Aspect despite its flaws. It&#x27;s a bit overlong, melodramatic in spots, and not quite as intellectually penetrating as I&#x27;d hoped, but it&#x27;s so atmospheric, inventive, and good at making you want just one more chapter in that castle that I forgave a lot. Recommended if you like murder, madness, folklore, and ancient castles in your gothic horror, and don&#x27;t mind a predictable stretch or two along the way.</p>
+        <p>3.75/5</p>
+      </div>
+      <p class="review-source"><a href="https://www.goodreads.com/book/show/40594396" rel="nofollow">This book on Goodreads</a></p>
+    </article>
+  </main>
+  <div id="footer-placeholder"></div>
+<script>
+  fetch('/footer.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('footer-placeholder').innerHTML = html;
+      const link = document.getElementById('footer-main-link');
+      if (window.location.pathname === '/about.html' || window.location.pathname === '/about') {
+        link.textContent = 'Home';
+        link.href = '/';
+      }
+    });
+</script>
+
+</body>
+</html>
