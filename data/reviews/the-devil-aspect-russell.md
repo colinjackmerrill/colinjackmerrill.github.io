@@ -3,7 +3,7 @@ book_id: 40594396
 title: The Devil Aspect
 author: Craig Russell
 rating: 4
-published: 2026/10/04
+date_read: 2026/10/02
 pages: 414
 ---
 
