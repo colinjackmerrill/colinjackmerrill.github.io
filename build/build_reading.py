@@ -18,7 +18,7 @@ Front matter (all plain "key: value" lines between --- markers):
   spoiler    true/false, optional; true keeps it off the site
 Everything after the second --- is the review text, blank-line separated paragraphs.
 """
-import csv, html, os, re, sys
+import csv, html, os, re, sys, unicodedata
 from collections import defaultdict, Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,7 +77,8 @@ def page(title, description, main, css_prefix=""):
 
 SLUG_RE = re.compile(r"[^a-z0-9]+")
 def slugify(*parts):
-    s = SLUG_RE.sub("-", " ".join(parts).lower()).strip("-")
+    text = unicodedata.normalize("NFKD", " ".join(parts)).encode("ascii", "ignore").decode()
+    s = SLUG_RE.sub("-", text.lower()).strip("-")
     return s[:80].strip("-")
 
 def clean_title(t):
@@ -346,6 +347,33 @@ Sitemap: {SITE}/sitemap.xml
 
 # ---------------------------------------------------------------- main
 
+# Slugs live before 2026-10-25, when slugify started stripping accents. Each gets a redirect stub.
+OLD_SLUGS = {
+    "behind-the-gate-d-vila": "behind-the-gate-davila",
+    "my-struggle-book-1-knausg-rd": "my-struggle-book-1-knausgard",
+    "wittgenstein-s-mistress-markson": "wittgensteins-mistress-markson",
+    "cat-s-cradle-jr": "cats-cradle-jr",
+    "gua-viva-lispector": "agua-viva-lispector",
+    "monstrilio-c-rdova": "monstrilio-cordova",
+    "perfume-the-story-of-a-murderer-s-skind": "perfume-the-story-of-a-murderer-suskind",
+    "the-posthumous-memoirs-of-br-s-cubas-assis": "the-posthumous-memoirs-of-bras-cubas-assis",
+    "the-twilight-zone-fern-ndez": "the-twilight-zone-fernandez",
+}
+
+def write_redirects(slugs):
+    for old, new in OLD_SLUGS.items():
+        if new not in slugs:
+            continue
+        target = f"{SITE}/reviews/{new}.html"
+        with open(os.path.join(REVIEW_DIR, f"{old}.html"), "w", encoding="utf-8") as f:
+            f.write(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head><body><p>This review moved to <a href="{target}">{target}</a>.</p></body></html>
+''')
+
 def main():
     books = merge(load(), load_local_reviews())
     os.makedirs(REVIEW_DIR, exist_ok=True)
@@ -360,6 +388,7 @@ def main():
         f.write(reviews_html)
 
     slugs = [b["slug"] for b in books if b["review"] and not b["spoiler"]]
+    write_redirects(set(slugs))
     dates = {b["slug"]: b["date_read"] for b in books}
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(build_sitemap(slugs, dates))
