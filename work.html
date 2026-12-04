@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="Colin Merrill: business systems and automation work for a commercial contractor.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Work | Colin Merrill</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .work { max-width: 640px; margin: 3rem auto; padding: 0 0.25rem; line-height: 1.7; }
+    .work h1 { margin-bottom: 0.75rem; }
+    .work h2 { margin: 0 0 0.25rem; font-size: 1.35rem; line-height: 1.3; }
+    .work h3 { margin: 1.5rem 0 0.4rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #666; }
+    .work p, .work ul { margin-bottom: 0.9rem; }
+    .work ul { padding-left: 1.2rem; }
+    .work li { margin-bottom: 0.35rem; }
+    .work section { border-top: 1px solid #ddd; margin-top: 2.5rem; padding-top: 2rem; }
+    .work nav { margin-top: 2rem; }
+    .work nav ul { list-style: none; padding: 0; }
+    .work nav li { margin-bottom: 0.6rem; }
+    .work .when { color: #666; font-size: 0.9rem; font-style: italic; }
+    .work .fact { border-left: 3px solid #1a1a1a; padding-left: 0.9rem; margin: 1rem 0; font-size: 1.15rem; line-height: 1.5; }
+    .work a { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main class="work">
+    <h1>Colin Merrill</h1>
+    <p>I find the business processes that keep slipping and build tools to fix them. I am currently Director of Business Development at a commercial tenant-improvement contractor in Arizona, cross-trained in estimating and project management, with an MBA and an earlier accounting background.</p>
+    <p>I use AI coding assistants to build. I define the problem and the workflow, direct development, test the results, troubleshoot issues and act on feedback from users.</p>
+    <p>I'm interested in business systems analyst or administrator roles, as well as internal operations and workflow automation roles.</p>
+
+    <nav aria-label="Projects">
+      <ul>
+        <li><a href="#waivers">Lien waiver generator</a>: a web app that creates, sends and tracks waivers.</li>
+        <li><a href="#insurance">Insurance expiry reminders</a>: found why an automated reminder never reached vendors, and fixed it.</li>
+        <li><a href="#brightside">Brightside</a>: a personal project, a private journaling app.</li>
+      </ul>
+    </nav>
+
+    <section id="waivers">
+    <h2>Lien waiver generator and tracker</h2>
+    <p class="when">Built May to November 2026</p>
+    <p class="fact">More than 260 waivers logged from May to early December, about 38 a month.</p>
+    <h3>The problem</h3>
+    <p>Arizona law provides four statutory lien waiver forms and specifies when each applies. Each waiver has to be prepared, sent, signed and followed up, and follow-up depended on someone remembering.</p>
+    <h3>What I built</h3>
+    <ul>
+      <li>My idea: a web app for our office manager that generates the four types of Arizona lien waiver as PDFs and emails them to subcontractors.</li>
+      <li>A tracker for what is still out, with scheduled email reminders. Signed waivers are marked in the app by hand.</li>
+      <li>Follow-on waivers pre-filled from earlier ones.</li>
+      <li>Changes she asked for after launch, such as filling in the subcontractor's company name on the signature block and attaching the original waiver to certain reminders.</li>
+    </ul>
+    <p class="when">PHP, PDF generation with FPDF, CSV data files, email, a daily scheduled job, shared web hosting.</p>
+
+    </section>
+
+    <section id="insurance">
+    <h2>Insurance expiry reminders for subcontractors and vendors</h2>
+    <p class="when">Built August to September 2026</p>
+    <p class="fact">50 of 110 vendor records with a general liability expiration date had no email address in the field the workflow used.</p>
+    <h3>The problem</h3>
+    <p>A contractor needs current insurance certificates from the companies on its jobs. Our construction management system, JobTread, was set to email vendors a week before expiry, but the person handling certificates reported that no vendor had ever responded.</p>
+    <h3>What I found and set up</h3>
+    <ul>
+      <li>The old notification could not reach vendors: it depended on a field they have no access to, which JobTread support confirmed.</li>
+      <li>I proposed a replacement and set it up as a workflow in JobTread (configuration, not custom software). It emails vendors 30 days before general liability or workers' compensation coverage expires, with archived vendors excluded.</li>
+      <li>Early versions failed. JobTread support supplied the key step for addressing the vendor, and run logs showed a stray value in one field that I then removed.</li>
+    </ul>
+    <h3>Data check</h3>
+    <p>A working workflow would still have missed those vendors. I filled all 50 gaps the same day, mostly using addresses already in another contact field.</p>
+    <h3>Status</h3>
+    <p>Live since late August. As of December 4, JobTread's run history shows 10 successful workflow runs.</p>
+    </section>
+
+    <section id="brightside">
+    <h2>Personal project: Brightside, a private gratitude journal</h2>
+    <p class="when">October 2026</p>
+    <p>A journaling app built for my wife. Entries are private or shared with chosen groups, enforced by database row-level security and covered by privacy tests. It has sign-in by emailed code, strips location data from photos and runs nightly backups.</p>
+    <p class="when">React, TypeScript, Supabase (Postgres), Cloudflare.</p>
+    </section>
+
+    <section>
+    <h2>Contact</h2>
+    <p><a href="mailto:colinjackmerrill@yahoo.com">colinjackmerrill@yahoo.com</a></p>
+    </section>
+  </main>
+</body>
+</html>
